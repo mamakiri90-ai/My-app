@@ -196,6 +196,8 @@ button:active,.ms.on:active,.rc:active{transform:scale(.94)}
 html,body{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y;-webkit-text-size-adjust:100%}
 #app{overflow-x:clip}
 button,.chip,.tabs{touch-action:manipulation}
+.scr.on,.scr.on.l{animation:fin .2s ease-out}@keyframes fin{from{opacity:0}}
+.scr{backface-visibility:hidden}
 </style>
 </head>
 <body>
@@ -480,17 +482,17 @@ function upd(){
    E('hl').textContent='Без '+r.g+' уже';
    E('tD').textContent=rd;E('tDl').textContent=pl(rd,['день','дня','дней']);
    E('tT').textContent=pad(Math.floor(er%86400/3600))+':'+pad(Math.floor(er%3600/60))+':'+pad(Math.floor(er%60));
-   if(nn){var a=pp?pp.d*86400:0,b=nn.d*86400;E('nt').textContent='«'+nn.t+'» '+nn.e;E('nx').innerHTML='<div style="font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--v)">'+dur(b-er)+'</div>';E('pb').style.width=Math.min(100,(er-a)/(b-a)*100)+'%';E('nm').textContent='Уже '+Math.floor((er-a)/(b-a)*100)+'% пути до следующего достижения'}
+   if(nn){var a=pp?pp.d*86400:0,b=nn.d*86400;E('nt').textContent='«'+nn.t+'» '+nn.e;E('nx').innerHTML='<div style="font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--v);min-height:41px">'+dur(b-er)+'</div>';E('pb').style.width=Math.min(100,(er-a)/(b-a)*100)+'%';E('nm').textContent='Уже '+Math.floor((er-a)/(b-a)*100)+'% пути до следующего достижения'}
    else{E('nt').textContent='';E('nx').textContent='Все рубежи пройдены 👑';E('pb').style.width='100%';E('nm').textContent='Ты легенда. Продолжай жить свободно!'}
    if(r.k=='s'){tg=tile('💰 Сэкономлено',fm(sh.money)+' '+c,'за год ≈ '+nf(sh.yr)+' '+c)+tile('🚬 Не выкурено',nf(sh.cig),'сигарет')+tile('⏳ Жизни возвращено',lifeFmt(sh.life),'≈ 6 минут за сигарету')}
    else if(r.k=='g'){tg=tile('💰 Сэкономлено',fm(sh.money)+' '+c,'за год ≈ '+nf(sh.yr)+' '+c)+tile('🍬 Не съедено',nf(sh.sw),'порций · ≈ '+(sh.sugar>=1000?(sh.sugar/1000).toFixed(1).replace('.',',')+' кг':nf(sh.sugar)+' г')+' сахара')}
    else{tg=tile('⏱ Часов в пути',nf(er/3600),'без '+esc(r.g))+tile('🤗 Срывов',r.sl.length,'путь продолжается')}
    tg+=tile('💪 Побед над тягой',P.wins||0,'«Тяга прошла»');
-   E('tg').innerHTML=tg;
+   setH('tg',tg);
    if(r.k=='g'){var kg=sh.sugar/1000,q=pick(CS,kg);h='<p>🍬 Не съедено <b>'+kg.toFixed(1).replace('.',',')+' кг</b> сахара'+(q?' — это вес '+q[1]:' — копим на первый килограмм')+'.</p>'}
    else if(r.k=='s'){var m=sh.cig*.084,r2=pick(CL,m),f=Math.floor(sh.life/120);h='<p>🚬 Невыкуренные сигареты в ряд — <b>'+m.toFixed(1).replace('.',',')+' м</b>'+(r2?', уже как '+r2[1]:'')+'.</p><p>⏳ Освободилось <b>'+(sh.life/60).toFixed(1).replace('.',',')+' ч</b> жизни'+(f?' — хватит на '+f+' '+pl(f,['фильм','фильма','фильмов']):' — скоро хватит на первый фильм')+'.</p>'}
    else{h='<p>⏱ Ты уже <b>'+nf(er/3600)+' ч</b> без '+esc(r.g)+'.</p><p>🏁 Без срыва: <b>'+lifeFmt(Math.max(0,(Date.now()-last)/60000))+'</b>.</p>'}
-   E('cmp').innerHTML=h;
+   setH('cmp',h);
    var v=purR(r,er);E('pr').style.background='conic-gradient(#10b981 '+v*3.6+'deg,var(--bd) 0)';E('pv').textContent=v+'%';E('pm').textContent=v>=100?'Идеально чисто! 🌟':'Срыв не обнуляет путь: все твои дни остаются с тобой.'
   }
  home();
@@ -519,6 +521,7 @@ function SH(r){var e=Math.max(0,(Date.now()-r.s)/1000),d=e/86400,n=r.sl.length,o
  if(r.k=='s'){o.cig=Math.max(0,Math.floor(d*P.cpd)-n);o.money=Math.max(0,(d*P.cpd-n)/P.pack*P.price);o.life=o.cig*6;o.yr=P.cpd/P.pack*P.price*365}
  else if(r.k=='g'){o.sw=Math.max(0,Math.floor(d*P.spd)-n);o.money=Math.max(0,(d*P.spd-n)*P.sprice);o.sugar=o.sw*20;o.yr=P.spd*P.sprice*365}
  return o}
+function setH(id,h){var x=E(id);if(x&&x.dataset.h!==h){x.dataset.h=h;x.innerHTML=h}}
 function tile(a,v,b){return '<div class="tile"><div class="s">'+a+'</div><div class="v">'+v+'</div><div class="s">'+b+'</div></div>'}
 function purR(r,e){var tot=Math.max(7,Math.ceil(e/86400)),u={};r.sl.forEach(function(t){u[new Date(t).toDateString()]=1});return Math.max(0,Math.round(100*(1-Object.keys(u).length/tot)))}
 function renderR(){
